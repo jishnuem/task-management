@@ -1,0 +1,66 @@
+<div class="task-container">
+	<h2>Task Management</h2>
+
+	<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+		<div class="row">
+			<label>Title</label>
+			<input formControlName="title" placeholder="Enter task title" />
+			<small class="required" *ngIf="submitted  && f['title'].errors['required']">*Required Field.</small>
+		</div>
+
+		<div class="row">
+			<label>Description</label>
+			<textarea formControlName="description" placeholder="Enter task description"></textarea>
+		</div>
+
+		<div class="row">
+			<label>Deadline</label>
+			<div>
+				<input class="date-input" matInput [matDatepicker]="picker" formControlName="deadline">
+				<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+				<mat-datepicker #picker></mat-datepicker>
+			</div>
+		</div>
+
+		<div class="row">
+			<label>Status</label>
+			<select formControlName="status">
+				<option value="Pending">Pending</option>
+				<option value="In Progress">In Progress</option>
+				<option value="Completed">Completed</option>
+			</select>
+		</div>
+
+		<div class="actions">
+			<button type="submit" class="btn primary">{{ isEdit ? 'Update' : 'Add' }} Task</button>
+			<button type="button" class="btn secondary" *ngIf="isEdit" (click)="cancelEdit()">Cancel</button>
+		</div>
+	</form>
+
+	<hr />
+
+	<h3>Task List</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>Title</th>
+				<th>Description</th>
+				<th>Deadline</th>
+				<th>Status</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let task of tasks">
+				<td (click)="getTaskDetails(task.id)">{{ task.title }}</td>
+				<td>{{ task.description | slice:0:40 }}...</td>
+				<td>{{ task.deadline | date }}</td>
+				<td>{{ task.status }}</td>
+				<td class="action-btn">
+					<button class="btn small" (click)="editTask(task)">Edit</button>
+					<button class="btn small danger" (click)="deleteTask(task.id)">Delete</button>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>

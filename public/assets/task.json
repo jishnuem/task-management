@@ -1,0 +1,24 @@
+[
+	{
+		"id": "a1",
+		"title": "Draft project brief",
+		"description": "Write the initial one-pager outlining goals and scope.",
+		"deadline": "2025-11-15",
+		"status": "Pending"
+	},
+	{
+		"id": "a2",
+		"title": "Create UI mockups",
+		"description": "Design key screens for the MVP using Figma.",
+		"deadline": "2025-11-20",
+		"status": "In Progress"
+	},
+	{
+		"id": "a3",
+		"title": "Set up CI pipeline",
+		"description": "Configure GitHub Actions to run build and tests on PRs.",
+		"deadline": "2025-11-25",
+		"status": "Completed"
+	}
+]
+

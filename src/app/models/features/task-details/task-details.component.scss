@@ -1,0 +1,13 @@
+.container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+h1 { margin: 0 0 16px; }
+.task-form { border: 1px solid #ddd; padding: 12px; border-radius: 8px; margin-bottom: 20px; }
+.row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.actions { display: flex; gap: 8px; }
+input, textarea, select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+.comments { border-top: 1px solid #eee; padding-top: 16px; }
+.add { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.thread { list-style: none; padding: 0; margin: 0; }
+.comment { border: 1px solid #eee; border-radius: 8px; padding: 10px; margin: 8px 0; }
+.meta { display: flex; gap: 8px; align-items: center; color: #555; }
+.meta .link { margin-left: auto; background: none; border: none; color: #b00; cursor: pointer; }
+

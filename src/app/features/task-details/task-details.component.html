@@ -1,0 +1,29 @@
+<div class="task-details-container" *ngIf="task">
+	<div class="main">
+		<h2>Task Details</h2>
+	</div>
+	<h3>{{ task.title }}</h3>
+  
+	<div class="task-meta">
+	  <span><strong>Status:</strong> {{ task.status }}</span>
+	  <span><strong>Deadline:</strong> {{ task.deadline | date }}</span>
+	</div>
+  
+	<h3>Description</h3>
+	<quill-editor [(ngModel)]="task.description"></quill-editor>
+  
+	<hr />
+  
+	<div class="comments-section">
+	  <h3>Comments</h3>
+	  <textarea [(ngModel)]="newCommentText" placeholder="Add a comment..."></textarea>
+	  <button class="btn primary" (click)="addComment()">Post Comment</button>
+  
+	  <div class="comment-thread">
+		<ng-container *ngFor="let comment of comments">
+		  <app-comment [comment]="comment" [taskId]="task.id"></app-comment>
+		</ng-container>
+	  </div>
+	</div>
+  </div>
+  

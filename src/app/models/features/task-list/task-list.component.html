@@ -1,0 +1,47 @@
+<div class="container">
+	<h1>Tasks</h1>
+
+	<form [formGroup]="form" (ngSubmit)="save()" class="task-form">
+		<div class="row">
+			<label>Title</label>
+			<input type="text" formControlName="title" />
+		</div>
+		<div class="row">
+			<label>Description</label>
+			<textarea formControlName="description" rows="3"></textarea>
+		</div>
+		<div class="row">
+			<label>Deadline</label>
+			<input type="date" formControlName="deadline" />
+		</div>
+		<div class="row">
+			<label>Status</label>
+			<select formControlName="status">
+				<option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+			</select>
+		</div>
+		<div class="actions">
+			<button type="submit" [disabled]="form.invalid">{{ isEditing ? 'Update' : 'Add' }} Task</button>
+			<button type="button" (click)="cancel()">Clear</button>
+		</div>
+	</form>
+
+	<ul class="list">
+		<li *ngFor="let t of tasks()" class="item">
+			<div class="main">
+				<div class="title"><a [routerLink]="['/tasks', t.id]">{{ t.title }}</a></div>
+				<div class="desc">{{ t.description }}</div>
+			</div>
+			<div class="meta">
+				<span class="deadline">{{ t.deadline | date:'yyyy-MM-dd' }}</span>
+				<span class="status" [attr.data-status]="t.status">{{ t.status }}</span>
+			</div>
+			<div class="item-actions">
+				<button (click)="startEdit(t)">Edit</button>
+				<button (click)="delete(t)">Delete</button>
+			</div>
+		</li>
+	</ul>
+</div>
+
+

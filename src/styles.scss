@@ -1,1 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Import Quill editor styles */
+@import 'quill/dist/quill.snow.css';
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+.mat-typography {
+    all: unset;
+  }
+
+  h2 {
+    font-size: 1.6rem !important;
+  }
+
+  h3 {
+    font-size: 1.2rem !important;
+  }

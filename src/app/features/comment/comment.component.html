@@ -1,0 +1,18 @@
+<div class="comment-box">
+    <div class="comment-header">
+      <img [src]="getAvatarUrl(comment.author)" [alt]="comment.author + ' avatar'" class="avatar">
+      <div class="author-info">
+        <p><strong>{{ comment.author }}</strong> • {{ comment.timestamp | date:'short' }}</p>
+      </div>
+    </div>
+    <p class="comment-text">{{ comment.text }}</p>
+
+    <div class="reply-section">
+      <textarea [(ngModel)]="replyText" placeholder="Reply..."></textarea>
+      <button class="btn-reply small" (click)="addReply()">Reply</button>
+    </div>
+
+    <div class="replies" *ngIf="comment.replies?.length">
+      <app-comment *ngFor="let reply of comment.replies" [comment]="reply" [taskId]="taskId"></app-comment>
+    </div>
+  </div>

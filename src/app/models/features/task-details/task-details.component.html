@@ -1,0 +1,57 @@
+<div class="container" *ngIf="currentTask(); else missing">
+	<a routerLink="/">← Back to tasks</a>
+	<h1>Task Details</h1>
+
+	<form [formGroup]="form" (ngSubmit)="save()" class="task-form">
+		<div class="row"><label>Title</label><input type="text" formControlName="title" /></div>
+		<div class="row"><label>Deadline</label><input type="date" formControlName="deadline" /></div>
+		<div class="row"><label>Status</label>
+			<select formControlName="status">
+				<option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+			</select>
+		</div>
+		<div class="row"><label>Description</label>
+			<ngx-editor-menu [editor]="editor" [toolbar]="toolbar"></ngx-editor-menu>
+			<ngx-editor formControlName="description" [editor]="editor"></ngx-editor>
+		</div>
+		<div class="actions">
+			<button type="submit" [disabled]="form.invalid">Save</button>
+		</div>
+	</form>
+
+	<section class="comments">
+		<h2>Comments</h2>
+		<div class="add">
+			<input type="text" [formControl]="newCommentAuthor" placeholder="Your name (optional)" />
+			<textarea [formControl]="newCommentContent" rows="3" placeholder="Write a comment..."></textarea>
+			<button (click)="addComment(null)">Add Comment</button>
+		</div>
+
+		<ul class="thread">
+			<ng-container *ngFor="let c of comments() | slice:0">
+				<ng-container *ngIf="!c.parentId">
+					<li>
+						<div class="comment">
+							<div class="meta">
+								<strong>{{ c.author || 'Anonymous' }}</strong>
+								<span>{{ c.createdAt | date:'short' }}</span>
+								<button class="link" (click)="deleteComment(c.id)">Delete</button>
+							</div>
+							<div class="content" [innerHTML]="c.content"></div>
+							<app-replies [rootId]="c.id" [all]="comments()" (reply)="addComment($event)"></app-replies>
+						</div>
+					</li>
+				</ng-container>
+			</ng-container>
+		</ul>
+	</section>
+</div>
+
+<ng-template #missing>
+	<div class="container">
+		<a routerLink="/">← Back to tasks</a>
+		<p>Task not found.</p>
+	</div>
+</ng-template>
+
+
